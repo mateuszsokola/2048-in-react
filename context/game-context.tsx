@@ -117,8 +117,6 @@ export default function GameProvider({ children }: PropsWithChildren) {
       }, mergeAnimationDuration);
       return () => clearTimeout(timer);
     }
-    // appendRandomTile changes with the board, so every move schedules a clean up,
-    // even if React batches it with the previous one and hasChanged stays true.
   }, [gameState.hasChanged, appendRandomTile]);
 
   useEffect(() => {
