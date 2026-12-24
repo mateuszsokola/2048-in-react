@@ -86,21 +86,19 @@ export default function GameProvider({ children }: PropsWithChildren) {
     }
 
     const maxIndex = tileCountPerDimension - 1;
-    for (let x = 0; x < maxIndex; x += 1) {
-      for (let y = 0; y < maxIndex; y += 1) {
-        if (
-          isNil(board[x][y]) ||
-          isNil(board[x + 1][y]) ||
-          isNil(board[x][y + 1])
-        ) {
+    for (let x = 0; x <= maxIndex; x += 1) {
+      for (let y = 0; y <= maxIndex; y += 1) {
+        if (isNil(board[x][y])) {
           return;
         }
 
-        if (tiles[board[x][y]].value === tiles[board[x + 1][y]].value) {
+        const { value } = tiles[board[x][y]];
+
+        if (x < maxIndex && tiles[board[x + 1][y]]?.value === value) {
           return;
         }
 
-        if (tiles[board[x][y]].value === tiles[board[x][y + 1]].value) {
+        if (y < maxIndex && tiles[board[x][y + 1]]?.value === value) {
           return;
         }
       }
