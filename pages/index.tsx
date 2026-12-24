@@ -58,7 +58,7 @@ export default function Home() {
             />
           </a>
         </div>
-        <div>Made with ❤️ by Matéush</div>
+        <div>Made with ❤️ by Mateusz Sokola</div>
       </footer>
     </div>
   );
