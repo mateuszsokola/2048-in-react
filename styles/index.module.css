@@ -25,6 +25,7 @@
   margin: calc(var(--pixel-size) * 3) calc(var(--pixel-size) * 0);
   font-weight: 600;
   text-align: center;
+  white-space: nowrap;
 }
 
 .twenty48 > footer > .socials {
@@ -43,11 +44,8 @@
     display: flex;
     flex-direction: row-reverse;
     align-items: center;
+    justify-content: space-between;
     text-align: left;
-  }
-
-  .twenty48 > footer > div {
-    width: 100%;
   }
 
   .twenty48 > footer > .socials {
