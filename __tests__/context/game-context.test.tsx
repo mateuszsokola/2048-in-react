@@ -1,8 +1,11 @@
 import { act, fireEvent, render } from "@testing-library/react";
-import GameProvider from "@/context/game-context";
+import { useContext } from "react";
+import GameProvider, { GameContext } from "@/context/game-context";
 import Board from "@/components/board";
 import Score from "@/components/score";
 import { mergeAnimationDuration } from "@/constants";
+import { TileMap } from "@/models/tile";
+import { initialState } from "@/reducers/game-reducer";
 
 describe("GameProvider", () => {
   describe("startGame", () => {
@@ -109,6 +112,92 @@ describe("GameProvider", () => {
       });
       fireEvent.keyDown(container, { code: "ArrowUp" });
       expect(mergedTile()).toHaveStyle({ top: "0px" });
+    });
+  });
+
+  describe("status", () => {
+    const Status = () => <>{useContext(GameContext).status}</>;
+
+    const renderStatus = (values: (number | undefined)[][]) => {
+      const tiles: TileMap = {};
+      const board = values.map((row, y) =>
+        row.map((value, x) => {
+          const id = `${x}-${y}`;
+          if (value !== undefined) {
+            tiles[id] = { id, position: [x, y], value };
+          }
+          return value === undefined ? undefined : id;
+        }),
+      ) as string[][];
+
+      jest.replaceProperty(initialState, "board", board);
+      jest.replaceProperty(initialState, "tiles", tiles);
+
+      const { container } = render(
+        <GameProvider>
+          <Status />
+        </GameProvider>,
+      );
+      return container.textContent;
+    };
+
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    it("should be lost when the board is full and nothing can merge", () => {
+      const status = renderStatus([
+        [2, 4, 8, 16],
+        [4, 8, 16, 32],
+        [8, 16, 32, 64],
+        [16, 32, 64, 128],
+      ]);
+
+      expect(status).toEqual("lost");
+    });
+
+    it.each([
+      [
+        "bottom row",
+        [2, 4, 8, 16],
+        [4, 8, 16, 32],
+        [8, 16, 32, 64],
+        [16, 32, 4, 4],
+      ],
+      [
+        "right column",
+        [2, 4, 8, 16],
+        [4, 8, 16, 32],
+        [8, 16, 32, 4],
+        [16, 32, 64, 4],
+      ],
+      [
+        "top row",
+        [4, 4, 8, 16],
+        [2, 8, 16, 32],
+        [8, 16, 32, 64],
+        [16, 32, 64, 128],
+      ],
+      [
+        "left column",
+        [4, 2, 8, 16],
+        [4, 8, 16, 32],
+        [8, 16, 32, 64],
+        [16, 32, 64, 128],
+      ],
+    ])("should be ongoing when only the %s can merge", (_, ...values) => {
+      expect(renderStatus(values)).toEqual("ongoing");
+    });
+
+    it("should be ongoing when only the bottom right cell is empty", () => {
+      const status = renderStatus([
+        [2, 4, 8, 16],
+        [4, 8, 16, 32],
+        [8, 16, 32, 64],
+        [16, 32, 64, undefined],
+      ]);
+
+      expect(status).toEqual("ongoing");
     });
   });
 
