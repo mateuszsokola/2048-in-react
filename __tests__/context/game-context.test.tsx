@@ -56,6 +56,7 @@ describe("GameProvider", () => {
     });
 
     afterEach(() => {
+      jest.restoreAllMocks();
       jest.useRealTimers();
     });
 
@@ -84,6 +85,33 @@ describe("GameProvider", () => {
       jest.setSystemTime(Date.now() + mergeAnimationDuration * 10);
       fireEvent.keyDown(container, { code: "ArrowDown" });
       expect(mergedTile).not.toHaveStyle({ top: "0px" });
+    });
+
+    it("should keep accepting moves when one is batched with the clean up", () => {
+      const { container } = render(
+        <GameProvider>
+          <Board />
+        </GameProvider>,
+      );
+      const mergedTile = () => container.querySelector<HTMLElement>(".tile4");
+
+      // New tiles go to the last empty cell, away from the merged tile's column.
+      jest.spyOn(Math, "random").mockReturnValue(0.999);
+
+      fireEvent.keyDown(container, { code: "ArrowUp" });
+
+      act(() => {
+        // The clean up is dispatched here, but not rendered before the key press.
+        jest.advanceTimersByTime(mergeAnimationDuration * 1.1);
+        fireEvent.keyDown(container, { code: "ArrowDown" });
+      });
+      expect(mergedTile()).not.toHaveStyle({ top: "0px" });
+
+      act(() => {
+        jest.advanceTimersByTime(mergeAnimationDuration * 2);
+      });
+      fireEvent.keyDown(container, { code: "ArrowUp" });
+      expect(mergedTile()).toHaveStyle({ top: "0px" });
     });
   });
 

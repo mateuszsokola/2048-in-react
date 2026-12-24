@@ -110,12 +110,15 @@ export default function GameProvider({ children }: PropsWithChildren) {
 
   useEffect(() => {
     if (gameState.hasChanged) {
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         dispatch({ type: "clean_up" });
         appendRandomTile();
       }, mergeAnimationDuration);
+      return () => clearTimeout(timer);
     }
-  }, [gameState.hasChanged]);
+    // The board is a dependency because React can batch clean_up with the next
+    // move. hasChanged then stays true, but that move still needs a clean up.
+  }, [gameState.hasChanged, gameState.board]);
 
   useEffect(() => {
     if (!gameState.hasChanged) {
