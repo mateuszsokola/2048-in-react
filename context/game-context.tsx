@@ -1,6 +1,7 @@
 import {
   PropsWithChildren,
   createContext,
+  useCallback,
   useEffect,
   useMemo,
   useReducer,
@@ -27,7 +28,7 @@ export const GameContext = createContext({
 export default function GameProvider({ children }: PropsWithChildren) {
   const [gameState, dispatch] = useReducer(gameReducer, initialState);
 
-  const getEmptyCells = () => {
+  const getEmptyCells = useCallback(() => {
     const results: [number, number][] = [];
 
     for (let x = 0; x < tileCountPerDimension; x++) {
@@ -38,9 +39,9 @@ export default function GameProvider({ children }: PropsWithChildren) {
       }
     }
     return results;
-  };
+  }, [gameState.board]);
 
-  const appendRandomTile = () => {
+  const appendRandomTile = useCallback(() => {
     const emptyCells = getEmptyCells();
     if (emptyCells.length > 0) {
       const cellIndex = Math.floor(Math.random() * emptyCells.length);
@@ -50,7 +51,7 @@ export default function GameProvider({ children }: PropsWithChildren) {
       };
       dispatch({ type: "create_tile", tile: newTile });
     }
-  };
+  }, [getEmptyCells]);
 
   const getTiles = () => {
     return gameState.tilesByIds.map((tileId) => gameState.tiles[tileId]);
@@ -116,9 +117,9 @@ export default function GameProvider({ children }: PropsWithChildren) {
       }, mergeAnimationDuration);
       return () => clearTimeout(timer);
     }
-    // The board is a dependency because React can batch clean_up with the next
-    // move. hasChanged then stays true, but that move still needs a clean up.
-  }, [gameState.hasChanged, gameState.board]);
+    // appendRandomTile changes with the board, so every move schedules a clean up,
+    // even if React batches it with the previous one and hasChanged stays true.
+  }, [gameState.hasChanged, appendRandomTile]);
 
   useEffect(() => {
     if (!gameState.hasChanged) {
