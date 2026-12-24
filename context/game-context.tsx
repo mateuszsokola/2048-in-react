@@ -73,25 +73,25 @@ export default function GameProvider({ children }: PropsWithChildren) {
     dispatch({ type: "create_tile", tile: { position: [0, 2], value: 2 } });
   };
 
-  const checkGameState = () => {
+  const { board, tiles } = gameState;
+
+  const checkGameState = useCallback(() => {
     const isWon =
-      Object.values(gameState.tiles).filter((t) => t.value === gameWinTileValue)
-        .length > 0;
+      Object.values(tiles).filter((t) => t.value === gameWinTileValue).length >
+      0;
 
     if (isWon) {
       dispatch({ type: "update_status", status: "won" });
       return;
     }
 
-    const { tiles, board } = gameState;
-
     const maxIndex = tileCountPerDimension - 1;
     for (let x = 0; x < maxIndex; x += 1) {
       for (let y = 0; y < maxIndex; y += 1) {
         if (
-          isNil(gameState.board[x][y]) ||
-          isNil(gameState.board[x + 1][y]) ||
-          isNil(gameState.board[x][y + 1])
+          isNil(board[x][y]) ||
+          isNil(board[x + 1][y]) ||
+          isNil(board[x][y + 1])
         ) {
           return;
         }
@@ -107,7 +107,7 @@ export default function GameProvider({ children }: PropsWithChildren) {
     }
 
     dispatch({ type: "update_status", status: "lost" });
-  };
+  }, [board, tiles]);
 
   useEffect(() => {
     if (gameState.hasChanged) {
@@ -123,7 +123,7 @@ export default function GameProvider({ children }: PropsWithChildren) {
     if (!gameState.hasChanged) {
       checkGameState();
     }
-  }, [gameState.hasChanged]);
+  }, [gameState.hasChanged, checkGameState]);
 
   return (
     <GameContext.Provider
