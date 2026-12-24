@@ -31,17 +31,16 @@ export default function Home() {
         <Board />
       </main>
       <div>
-        <h2>🚀 Create your own game</h2>
+        <h2>👋 About me</h2>
         <p>
-          Join my{" "}
-          <a
-            href="https://www.udemy.com/course/2048-in-react-and-nextjs/?referralCode=AC3FD6336BAB9C402106"
-            target="_blank"
-            rel="noopener"
-          >
-            Udemy course
-          </a>{" "}
-          and learn how to create the 2048 game from scratch.
+          I’m{" "}
+          <a href="https://mateu.sh/" target="_blank" rel="noopener">
+            Mateusz Sokola
+          </a>
+          , a developer living in Dubai. I’ve been building AI since 2017, when
+          I joined the core team behind a system that protects small companies
+          from hackers. Later, I became employee number six at an AI startup
+          that is now worth over $1.4 billion.
         </p>
       </div>
       <footer>
@@ -58,16 +57,8 @@ export default function Home() {
               height={32}
             />
           </a>
-          <a href="https://twitter.com/msokola" target="_blank" rel="noopener">
-            <Image
-              src="social-twitter.svg"
-              alt="Matéush on Twitter"
-              width={32}
-              height={32}
-            />
-          </a>
         </div>
-        <div>Made with ❤️ by Matéush</div>
+        <div>Made with ❤️ by Mateusz Sokola</div>
       </footer>
     </div>
   );
