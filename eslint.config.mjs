@@ -7,7 +7,6 @@ const config = [
     rules: {
       "react-hooks/refs": "warn",
       "react-hooks/set-state-in-effect": "warn",
-      "react-hooks/use-memo": "warn",
     },
   },
   { ignores: [".next/", "out/", "coverage/", "next-env.d.ts"] },
