@@ -34,7 +34,7 @@ export default function Home() {
         <h2>👋 About me</h2>
         <p>
           I’m{" "}
-          <a href="https://mateu.sh/" target="_blank" rel="noopener">
+          <a href="https://mateu.sh/" target="_blank">
             Mateusz Sokola
           </a>
           , a developer living in Dubai. I’ve been building AI since 2017, when
