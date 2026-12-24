@@ -46,6 +46,10 @@ export default function gameReducer(
   state: State = initialState,
   action: Action,
 ) {
+  if (state.hasChanged && action.type.startsWith("move_")) {
+    return state;
+  }
+
   switch (action.type) {
     case "clean_up": {
       const flattenBoard = flattenDeep(state.board);

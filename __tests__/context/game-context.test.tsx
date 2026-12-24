@@ -1,7 +1,8 @@
-import { fireEvent, render } from "@testing-library/react";
+import { act, fireEvent, render } from "@testing-library/react";
 import GameProvider from "@/context/game-context";
 import Board from "@/components/board";
 import Score from "@/components/score";
+import { mergeAnimationDuration } from "@/constants";
 
 describe("GameProvider", () => {
   describe("startGame", () => {
@@ -46,6 +47,68 @@ describe("GameProvider", () => {
 
       expect(container.querySelectorAll(".tile4")).toHaveLength(1);
       expect(container.querySelectorAll(".tile2")).toHaveLength(1);
+    });
+  });
+
+  describe("moving before the previous move has settled", () => {
+    beforeEach(() => {
+      jest.useFakeTimers();
+    });
+
+    afterEach(() => {
+      jest.restoreAllMocks();
+      jest.useRealTimers();
+    });
+
+    it("should ignore the move and accept it after the clean up", () => {
+      const { container } = render(
+        <GameProvider>
+          <Board />
+        </GameProvider>,
+      );
+
+      fireEvent.keyDown(container, { code: "ArrowUp" });
+      expect(container.querySelectorAll(".tile4")).toHaveLength(1);
+
+      jest.setSystemTime(Date.now() + mergeAnimationDuration * 10);
+      fireEvent.keyDown(container, { code: "ArrowDown" });
+
+      const mergedTile = container.querySelector<HTMLElement>(".tile4");
+      expect(mergedTile).toHaveStyle({ top: "0px" });
+
+      act(() => {
+        jest.advanceTimersByTime(mergeAnimationDuration);
+      });
+      expect(container.querySelectorAll(".tile")).toHaveLength(2);
+
+      jest.setSystemTime(Date.now() + mergeAnimationDuration * 10);
+      fireEvent.keyDown(container, { code: "ArrowDown" });
+      expect(mergedTile).not.toHaveStyle({ top: "0px" });
+    });
+
+    it("should keep accepting moves when one is batched with the clean up", () => {
+      const { container } = render(
+        <GameProvider>
+          <Board />
+        </GameProvider>,
+      );
+      const mergedTile = () => container.querySelector<HTMLElement>(".tile4");
+
+      jest.spyOn(Math, "random").mockReturnValue(0.999);
+
+      fireEvent.keyDown(container, { code: "ArrowUp" });
+
+      act(() => {
+        jest.advanceTimersByTime(mergeAnimationDuration * 1.1);
+        fireEvent.keyDown(container, { code: "ArrowDown" });
+      });
+      expect(mergedTile()).not.toHaveStyle({ top: "0px" });
+
+      act(() => {
+        jest.advanceTimersByTime(mergeAnimationDuration * 2);
+      });
+      fireEvent.keyDown(container, { code: "ArrowUp" });
+      expect(mergedTile()).toHaveStyle({ top: "0px" });
     });
   });
 
