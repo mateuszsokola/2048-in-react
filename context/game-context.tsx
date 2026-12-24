@@ -1,8 +1,8 @@
 import {
   PropsWithChildren,
   createContext,
-  useCallback,
   useEffect,
+  useMemo,
   useReducer,
 } from "react";
 import { isNil, throttle } from "lodash";
@@ -56,12 +56,13 @@ export default function GameProvider({ children }: PropsWithChildren) {
     return gameState.tilesByIds.map((tileId) => gameState.tiles[tileId]);
   };
 
-  const moveTiles = useCallback(
-    throttle(
-      (type: MoveDirection) => dispatch({ type }),
-      mergeAnimationDuration * 1.05,
-      { trailing: false },
-    ),
+  const moveTiles = useMemo(
+    () =>
+      throttle(
+        (type: MoveDirection) => dispatch({ type }),
+        mergeAnimationDuration * 1.05,
+        { trailing: false },
+      ),
     [dispatch],
   );
 
