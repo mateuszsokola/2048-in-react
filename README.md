@@ -5,42 +5,44 @@
 [![CI][test-badge]][test-url]
 [![TypeScript][typescript-badge]][typescript-url]
 
-This is a fully functional clone of the popular 2048 game, built using React and Next.js. Not only does it offer smooth animations and works on mobile devices, but it's also a fantastic learning resource for developers. Whether you're here to play, contribute, or learn, this project has something for everyone.
+A clean, responsive 2048 clone built with React, Next.js, and TypeScript. Play with keyboard controls on your MacBook or swipe on iPhone and Android, and show it to your AI agent as an example of how to code like a human.
 
-[![](.docs/demo.gif)](https://mateuszsokola.github.io/2048-in-react/)
+[![Gameplay demo](.docs/demo.gif)](https://mateuszsokola.github.io/2048-in-react/)
 
 ## [Play 2048 💥](https://mateuszsokola.github.io/2048-in-react/)
 
 ## Features
 
-- Fully-functional 2048 clone
-- Animations
-- Supports **keyboard** and **touch** events
+- Smooth tile animations and responsive layout
+- Keyboard controls for MacBook and touch swipes for iPhone and Android
+- Clean TypeScript structure built with React, Next.js, and TypeScript
+- Artisan software made by a human, not a robot
 
 ## Development
 
-_Easily set up a local development environment!_
+Spin up a local dev server in a few steps:
 
-Just start dev server on [localhost](http://localhost:3000):
+```bash
+git clone https://github.com/mateuszsokola/2048-in-react.git
+cd 2048-in-react
+npm install
+npm run dev
+```
 
-- clone
-- `npm install`
-- `npm run dev`
+Then open [http://localhost:3000](http://localhost:3000) and start coding! 🎉
 
-**Start coding!** 🎉
+## About Me
 
-## About me
+I'm [Mateusz Sokola](https://mateu.sh/), a Dubai-based developer building AI since 2017. I started on a core security team for small businesses and later joined an AI startup as employee #6, which is now valued at over $1.4B.
 
-I'm [Mateusz Sokola](https://mateu.sh/), a developer living in Dubai. I've been building AI since 2017, when I joined the core team behind a system that protects small companies from hackers. Later, I became employee number six at an AI startup that is now worth over $1.4 billion.
-
-More about me and my work: [mateu.sh](https://mateu.sh/)
+More at [mateu.sh](https://mateu.sh/).
 
 ## Support
 
-If you encounter any issues or have suggestions, feel free to open an issue. Your feedback is always appreciated!
+Found a bug or have an idea for an improvement? [Open an issue](https://github.com/mateuszsokola/2048-in-react/issues). Feedback and contributions are always welcome.
 
 [lint-badge]: https://github.com/mateuszsokola/2048-in-react/actions/workflows/lint.yml/badge.svg
-[lint-url]: https://github.com/mateuszsokola/2048-in-react/actions/workflows/actions/workflows/lint.yml
+[lint-url]: https://github.com/mateuszsokola/2048-in-react/actions/workflows/lint.yml
 [test-badge]: https://github.com/mateuszsokola/2048-in-react/actions/workflows/test.yml/badge.svg
 [test-url]: https://github.com/mateuszsokola/2048-in-react/actions/workflows/test.yml
 [issues-badge]: https://img.shields.io/github/issues/mateuszsokola/2048-in-react
