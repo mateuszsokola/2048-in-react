@@ -7,8 +7,6 @@
 
 This is a fully functional clone of the popular 2048 game, built using React and Next.js. Not only does it offer smooth animations and works on mobile devices, but it's also a fantastic learning resource for developers. Whether you're here to play, contribute, or learn, this project has something for everyone.
 
-If you're interested in mastering React by building this game step-by-step, check out the course linked below!
-
 [![](.docs/demo.gif)](https://mateuszsokola.github.io/2048-in-react/)
 
 ## [Play 2048 💥](https://mateuszsokola.github.io/2048-in-react/)
@@ -31,13 +29,11 @@ Just start dev server on [localhost](http://localhost:3000):
 
 **Start coding!** 🎉
 
-## Build your own 2048 Game! 🚀
+## About me
 
-Want to learn how to build this game from scratch using React & Next.js? I've got you covered! This project is part of an online course where I guide you through the entire process, step-by-step.
+I'm [Mateusz Sokola](https://mateu.sh/), a developer living in Dubai. I've been building AI since 2017, when I joined the core team behind a system that protects small companies from hackers. Later, I became employee number six at an AI startup that is now worth over $1.4 billion.
 
-Whether you're a beginner looking to enhance your skills or an experienced developer seeking a fun project, this course will take you through the core concepts of React while building a fully functional game.
-
-[Build 2048 Game in React](https://www.udemy.com/course/2048-in-react-and-nextjs/?referralCode=AC3FD6336BAB9C402106)
+More about me and my work: [mateu.sh](https://mateu.sh/)
 
 ## Support
 
