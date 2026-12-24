@@ -5,7 +5,7 @@
 [![CI][test-badge]][test-url]
 [![TypeScript][typescript-badge]][typescript-url]
 
-A clean, responsive 2048 clone built with React, Next.js, and TypeScript. Play with keyboard controls on your MacBook or swipe on iPhone and Android, and explore the code as a hands-on React learning project.
+A clean, responsive 2048 clone built with React, Next.js, and TypeScript. Play with keyboard controls on your MacBook or swipe on iPhone and Android, and show it to your AI agent as an example of how to code like a human.
 
 [![Gameplay demo](.docs/demo.gif)](https://mateuszsokola.github.io/2048-in-react/)
 
