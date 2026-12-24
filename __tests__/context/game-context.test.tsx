@@ -70,7 +70,6 @@ describe("GameProvider", () => {
       fireEvent.keyDown(container, { code: "ArrowUp" });
       expect(container.querySelectorAll(".tile4")).toHaveLength(1);
 
-      // The clock passes any throttle, but the clean up timer has not fired yet.
       jest.setSystemTime(Date.now() + mergeAnimationDuration * 10);
       fireEvent.keyDown(container, { code: "ArrowDown" });
 
@@ -95,13 +94,11 @@ describe("GameProvider", () => {
       );
       const mergedTile = () => container.querySelector<HTMLElement>(".tile4");
 
-      // New tiles go to the last empty cell, away from the merged tile's column.
       jest.spyOn(Math, "random").mockReturnValue(0.999);
 
       fireEvent.keyDown(container, { code: "ArrowUp" });
 
       act(() => {
-        // The clean up is dispatched here, but not rendered before the key press.
         jest.advanceTimersByTime(mergeAnimationDuration * 1.1);
         fireEvent.keyDown(container, { code: "ArrowDown" });
       });

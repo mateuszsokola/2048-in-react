@@ -46,8 +46,6 @@ export default function gameReducer(
   state: State = initialState,
   action: Action,
 ) {
-  // Until clean_up runs, tilesByIds still lists merged tiles, so another move
-  // would leave ids that point to missing tiles.
   if (state.hasChanged && action.type.startsWith("move_")) {
     return state;
   }
